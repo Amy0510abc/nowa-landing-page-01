@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nowa — Your child's first AI, on your terms.</title>
+<meta name="description" content="A calm-tech companion built with child-development scientists. Nowa helps kids grow routines, focus, and emotional self-regulation — no feeds, no open internet, no autoplay.">
+<meta name="theme-color" content="#EF493D">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+<!-- Open Graph (Facebook, WhatsApp, Slack, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nowa — Your child's first AI, on your terms.">
+<meta property="og:description" content="A calm-tech companion built with child-development scientists. Reserve for $1 and lock early-bird Kickstarter pricing.">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Nowa">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nowa — Your child's first AI, on your terms.">
+<meta name="twitter:description" content="A calm-tech companion built with child-development scientists. Reserve for $1 and lock early-bird pricing.">
+<meta name="twitter:image" content="assets/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&family=Bagel+Fat+One&family=Tiny5&display=swap" rel="stylesheet">
+<style>
+/* ============== DESIGN TOKENS — NOWA Design System (23.04) ============== */
+:root{
+  /* Brand primary */
+  --nowa-red: #EF493D;
+  --nowa-red-dark: #D63D32;
+  --nowa-red-light: #F5A9A3;
+  --nowa-red-coral: #F87A71;
+  --nowa-red-deep: #C8352A;
+  --nowa-pink-soft: #FCDDD9;
+  --nowa-peach: #FEF2F2;
+  --nowa-peach-2: #FDF2F1;
+
+  /* Surfaces / creams */
+  --nowa-cream-0: #FFFFFF;
+  --nowa-cream-1: #FFFAF9;
+  --nowa-cream-2: #FEFCF2;
+  --nowa-cream-3: #FCF8EE;
+  --nowa-cream-4: #F6F6F4;
+  --nowa-cream-5: #EDEAE2;
+
+  /* Ink / neutrals */
+  --nowa-ink: #161C24;
+  --nowa-ink-2: #212B36;
+  --nowa-ink-3: #454F5B;
+  --nowa-ink-4: #637381;
+  --nowa-ink-5: #919EAB;
+  --nowa-border-warm: #EDE5E4;
+  --nowa-border-input: #E5E7EB;
+
+  /* Accents */
+  --nowa-yellow: #FFB55A;
+  --nowa-cream-highlight: #FFF8E8;
+  --nowa-underline-yellow: #FFE9A8;
+  --nowa-blue: #5BA7FF;
+  --nowa-success: #10B981;
+
+  /* Shadows */
+  --nowa-shadow-card: 0 1px 2px rgba(0,0,0,0.04);
+  --nowa-shadow-card-hover: 0 8px 28px rgba(0,0,0,0.08);
+  --nowa-shadow-cta-hover: 0 6px 20px rgba(0,0,0,0.18);
+  --nowa-shadow-modal: 0 25px 50px -12px rgba(0,0,0,0.25);
+
+  /* Semantic — backward-compat aliases for existing markup */
+  --bg: var(--nowa-cream-2);
+  --surface: var(--nowa-cream-0);
+  --surface-warm: var(--nowa-cream-3);
+  --surface-card: var(--nowa-cream-4);
+  --text: var(--nowa-ink);
+  --muted: var(--nowa-ink-4);
+  --muted-soft: var(--nowa-ink-5);
+  --accent: var(--nowa-red);
+  --accent-soft: var(--nowa-red-light);
+  --accent-deep: var(--nowa-red-dark);
+  --purple: var(--nowa-red);           /* removed — folded into brand red */
+  --yellow: var(--nowa-yellow);
+  --yellow-soft: var(--nowa-cream-highlight);
+  --line: var(--nowa-border-input);
+  --line-soft: var(--nowa-border-warm);
+  --coral: var(--nowa-red-coral);
+  --green: var(--nowa-success);
+
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+  --shadow: var(--nowa-shadow-card);
+  --shadow-lg: var(--nowa-shadow-card-hover);
+  --max: 1180px;
+  --ff-display: 'Onest', ui-sans-serif, system-ui, sans-serif;
+  --ff-body: 'Onest', ui-sans-serif, system-ui, sans-serif;
+  --ff-logo: 'Bagel Fat One', 'Onest', sans-serif;
+  --ff-accent: 'Tiny5', monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--ff-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+h1,h2,h3,h4,h5,h6{font-family:var(--ff-display);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin:0 0 0.5em;}
+h1{font-size:clamp(2.2rem, 5vw, 3.6rem);}
+h2{font-size:clamp(1.8rem, 3.5vw, 2.6rem);}
+h3{font-size:clamp(1.3rem, 2.2vw, 1.6rem);}
+p{margin:0 0 1em;}
+a{color:var(--accent-deep);text-decoration:none;}
+a:hover{text-decoration:underline;}
+img{max-width:100%;height:auto;display:block;}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+.eyebrow{font-family:var(--ff-display);font-size:0.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;}
+.muted{color:var(--muted);}
+.lede{font-size:1.15rem;color:var(--muted);line-height:1.55;}
+
+/* ============== BUTTONS ============== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;border-radius:999px;font-family:var(--ff-display);
+  font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;border:none;
+  transition:all 0.2s ease;white-space:nowrap;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(239,73,61,0.28);}
+.btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px);box-shadow:0 6px 18px rgba(239,73,61,0.38);text-decoration:none;}
+.btn-primary.large{padding:18px 34px;font-size:1.1rem;}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--line);}
+.btn-ghost:hover{background:var(--surface-card);text-decoration:none;}
+.btn-link{background:transparent;color:var(--text);padding:14px 20px;font-weight:500;}
+.btn-link:hover{color:var(--accent);text-decoration:none;}
+
+/* ============== ANNOUNCEMENT BAR ============== */
+.announce{background:var(--text);color:#fff;text-align:center;padding:10px 16px;font-size:0.9rem;}
+.announce strong{color:var(--accent-soft);}
+
+/* ============== NAV ============== */
+.nav{position:sticky;top:0;z-index:40;background:rgba(254,252,242,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+.logo{font-family:var(--ff-logo);font-weight:400;font-size:1.6rem;letter-spacing:0;color:var(--nowa-ink);text-decoration:none;line-height:1;}
+.logo:hover{text-decoration:none;}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{color:var(--muted);font-weight:500;font-size:0.95rem;}
+.nav-links a:hover{color:var(--text);text-decoration:none;}
+
+/* ============== HERO ============== */
+.hero{padding:48px 0 72px;}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;}
+.hero-title{font-size:clamp(2.4rem, 5.5vw, 3.8rem);font-weight:800;letter-spacing:-0.025em;margin-bottom:20px;}
+.hero-title em{font-style:normal;color:var(--accent);}
+.hero-sub{font-size:1.2rem;color:var(--muted);line-height:1.55;margin-bottom:32px;max-width:560px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px;}
+.hero-microcopy{font-size:0.88rem;color:var(--muted-soft);display:flex;gap:18px;flex-wrap:wrap;}
+.hero-microcopy span{display:inline-flex;align-items:center;gap:6px;}
+.hero-microcopy svg{width:14px;height:14px;flex-shrink:0;}
+.hero-visual{position:relative;aspect-ratio:1/1;background:var(--nowa-cream-3);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--nowa-shadow-card-hover);border:1px solid var(--nowa-border-warm);}
+.hero-visual.placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center;background:repeating-linear-gradient(45deg,var(--nowa-cream-3),var(--nowa-cream-3) 14px,var(--nowa-pink-soft) 14px,var(--nowa-pink-soft) 28px);}
+.placeholder-label{background:rgba(0,0,0,0.7);color:#fff;padding:10px 16px;border-radius:8px;font-family:var(--ff-display);font-weight:600;font-size:0.9rem;margin-bottom:12px;}
+.placeholder-hint{background:rgba(255,255,255,0.92);color:var(--text);padding:12px 16px;border-radius:8px;font-size:0.85rem;max-width:300px;line-height:1.4;}
+
+/* ============== TRUST BAR ============== */
+.trustbar{padding:32px 0 56px;border-bottom:1px solid var(--line-soft);}
+.trustbar-label{text-align:center;font-family:var(--ff-display);font-weight:600;color:var(--muted);font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:24px;}
+.trustbar-row{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;}
+.scientist-pill{display:flex;align-items:center;gap:12px;}
+.scientist-pill img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--yellow-soft);}
+.scientist-pill-name{font-family:var(--ff-display);font-weight:600;font-size:0.95rem;line-height:1.2;}
+.scientist-pill-title{font-size:0.8rem;color:var(--muted-soft);line-height:1.2;margin-top:2px;}
+
+/* ============== SECTION BASE ============== */
+section.section{padding:88px 0;}
+.section-head{text-align:center;max-width:720px;margin:0 auto 56px;}
+.section-head h2{margin-bottom:16px;}
+.section-head p{font-size:1.15rem;color:var(--muted);line-height:1.6;}
+
+/* ============== PROBLEM / PROMISE ============== */
+.problem{background:var(--surface-warm);}
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px;}
+.scene{background:var(--surface);border-radius:var(--radius);padding:32px;border:1px solid var(--line-soft);}
+.scene-time{font-family:var(--ff-accent);color:var(--accent);font-size:1.4rem;margin-bottom:12px;}
+.scene h3{font-size:1.15rem;margin-bottom:12px;line-height:1.35;}
+.scene p{color:var(--muted);font-size:0.98rem;line-height:1.55;margin:0;}
+.bridge{text-align:center;max-width:760px;margin:0 auto;padding:32px;background:var(--surface);border-radius:var(--radius);border:2px solid var(--accent);}
+.bridge strong{color:var(--accent);}
+
+/* ============== HOW IT WORKS ============== */
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.layer{background:var(--surface);border-radius:var(--radius);padding:36px 28px;border:1px solid var(--line-soft);position:relative;overflow:hidden;}
+.layer-num{font-family:var(--ff-display);font-weight:800;font-size:3.5rem;color:var(--accent);opacity:0.15;position:absolute;top:16px;right:24px;line-height:1;}
+.layer-tag{display:inline-block;background:var(--yellow-soft);color:var(--text);padding:4px 12px;border-radius:99px;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:16px;font-family:var(--ff-display);}
+.layer h3{margin-bottom:8px;}
+.layer-tagline{font-style:italic;color:var(--accent);font-size:0.95rem;margin-bottom:16px;}
+.layer p{color:var(--muted);font-size:0.98rem;line-height:1.55;}
+.layer-shift{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:0.95rem;color:var(--text);}
+.layer-shift strong{color:var(--accent-deep);}
+
+/* ============== COMPARISON INTERACTIVE ============== */
+.comparison{background:var(--surface-warm);}
+.compare-head{text-align:center;margin-bottom:32px;}
+.compare-head h2{margin-bottom:12px;}
+.compare-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+.compare-tab{padding:10px 18px;background:var(--surface);border:1.5px solid var(--line);border-radius:99px;font-family:var(--ff-display);font-weight:600;font-size:0.92rem;cursor:pointer;color:var(--muted);transition:all 0.2s;}
+.compare-tab.active{background:var(--text);color:#fff;border-color:var(--text);}
+.compare-tab:hover:not(.active){border-color:var(--accent);color:var(--text);}
+.compare-table{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);max-width:980px;margin:0 auto;}
+.compare-row{display:grid;grid-template-columns:1.3fr repeat(5,1fr);padding:16px 20px;border-bottom:1px solid var(--line-soft);align-items:center;font-size:0.92rem;}
+.compare-row.header{background:var(--surface-card);font-family:var(--ff-display);font-weight:700;font-size:0.88rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);}
+.compare-row.header .cell-nowa{color:var(--accent);}
+.compare-row:last-child{border-bottom:none;}
+.compare-cell{text-align:center;}
+.compare-cell.label{text-align:left;font-weight:600;color:var(--text);}
+.cell-nowa{background:linear-gradient(180deg, var(--nowa-pink-soft), transparent);font-weight:600;color:var(--nowa-red-dark);}
+.check{color:var(--green);font-size:1.2rem;}
+.cross{color:var(--coral);font-size:1.2rem;}
+.partial{color:var(--accent-soft);font-size:1.2rem;}
+
+/* ============== MISSION ENGINE + PET JOURNEY ============== */
+.missions{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:72px;}
+.mission-card{background:var(--surface);border-radius:var(--radius);padding:32px;border:1px solid var(--line-soft);}
+.mission-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:1.6rem;}
+.mission-icon.eq{background:#fde8db;}
+.mission-icon.ef{background:#e0e5ff;}
+.mission-icon.hr{background:#e1f3e0;}
+.mission-card h3{margin-bottom:12px;}
+.mission-card p{color:var(--muted);font-size:0.96rem;margin:0;}
+.mission-card em{font-style:italic;color:var(--muted-soft);}
+
+.journey{background:var(--surface-card);border-radius:var(--radius-lg);padding:48px;}
+.journey-head{text-align:center;margin-bottom:40px;}
+.journey-head h3{font-size:1.8rem;margin-bottom:8px;}
+.journey-features{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:40px;}
+.journey-feature h4{font-family:var(--ff-display);font-size:1.05rem;margin-bottom:6px;}
+.journey-feature p{color:var(--muted);font-size:0.92rem;margin:0;}
+.pet-showcase{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:24px;}
+.pet-showcase img{width:100%;height:auto;transition:transform 0.3s;}
+.pet-showcase img:hover{transform:translateY(-6px);}
+
+/* ============== PARENT APP ============== */
+.parentapp-stack{display:flex;flex-direction:column;gap:72px;margin-top:24px;}
+.pa-row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.pa-row.reverse{direction:rtl;}
+.pa-row.reverse > *{direction:ltr;}
+.pa-media{background:var(--nowa-cream-3);border-radius:var(--radius-lg);padding:28px;display:flex;align-items:center;justify-content:center;box-shadow:var(--nowa-shadow-card);border:1px solid var(--nowa-border-warm);}
+.pa-media img{width:100%;height:auto;border-radius:12px;display:block;}
+.pa-copy .pa-eyebrow{font-family:var(--ff-display);font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--nowa-red);background:var(--nowa-pink-soft);padding:5px 12px;border-radius:999px;display:inline-block;margin-bottom:14px;}
+.pa-copy h3{font-family:var(--ff-display);font-size:1.6rem;font-weight:800;letter-spacing:-0.015em;margin:0 0 14px;line-height:1.2;color:var(--nowa-ink);}
+.pa-copy p{color:var(--nowa-ink-3);font-size:1.02rem;line-height:1.65;margin:0 0 12px;}
+.pa-copy ul{margin:14px 0 0;padding:0;list-style:none;}
+.pa-copy ul li{position:relative;padding-left:22px;color:var(--nowa-ink-3);font-size:0.95rem;margin-bottom:8px;}
+.pa-copy ul li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--nowa-red);}
+
+/* ============== FOUNDER LETTER ============== */
+.founder{background:var(--yellow);padding:96px 0;}
+.founder-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:center;max-width:1040px;margin:0 auto;}
+.founder-photo{aspect-ratio:1/1;border-radius:var(--radius-lg);overflow:hidden;background:var(--nowa-cream-3);border:1px solid var(--nowa-border-warm);}
+.founder-photo.placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center;background:repeating-linear-gradient(45deg,var(--nowa-cream-3),var(--nowa-cream-3) 14px,var(--nowa-pink-soft) 14px,var(--nowa-pink-soft) 28px);}
+.founder-photo img{width:100%;height:100%;object-fit:cover;}
+.founder-text .eyebrow{color:var(--accent-deep);}
+.founder-text h2{font-size:2.2rem;margin-bottom:20px;}
+.founder-text p{font-size:1rem;line-height:1.65;color:var(--text);margin-bottom:14px;}
+.founder-pullquote{font-family:var(--ff-display);font-size:1.35rem;font-weight:600;line-height:1.35;margin:24px 0;padding:16px 0 16px 20px;border-left:4px solid var(--text);}
+.founder-sig{margin-top:28px;font-family:var(--ff-display);font-weight:600;font-size:1rem;}
+.founder-sig span{display:block;color:var(--muted);font-weight:500;font-size:0.9rem;margin-top:2px;}
+
+/* ============== ADVISORY BOARD ============== */
+.advisors{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+.advisor{background:var(--surface);border-radius:var(--radius);padding:32px;border:1px solid var(--line-soft);}
+.advisor-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:20px;}
+.advisor-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--yellow-soft);flex-shrink:0;}
+.advisor-name{font-family:var(--ff-display);font-weight:700;font-size:1.15rem;margin-bottom:2px;}
+.advisor-role{color:var(--muted);font-size:0.88rem;line-height:1.4;}
+.advisor-quote{font-style:italic;font-size:0.98rem;line-height:1.55;color:var(--text);margin-bottom:20px;padding-left:16px;border-left:3px solid var(--accent-soft);}
+.advisor-bio{font-size:0.88rem;color:var(--muted);line-height:1.55;margin-bottom:16px;}
+.advisor-bio ul{margin:0;padding-left:18px;}
+.advisor-bio li{margin-bottom:4px;}
+.advisor-bio strong{color:var(--text);}
+.advisor-links{display:flex;gap:10px;flex-wrap:wrap;}
+.advisor-link{font-size:0.82rem;padding:4px 12px;background:var(--surface-warm);border-radius:99px;color:var(--muted);text-decoration:none;border:1px solid var(--line);}
+.advisor-link:hover{background:var(--accent-soft);color:var(--text);text-decoration:none;}
+
+/* ============== TIMELINE ============== */
+.timeline{background:var(--surface-warm);}
+.timeline-rail{position:relative;max-width:900px;margin:0 auto;padding:20px 0;}
+.timeline-rail::before{content:'';position:absolute;left:24px;top:40px;bottom:40px;width:2px;background:var(--line);}
+.milestone{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:14px 0;position:relative;}
+.milestone-dot{width:48px;height:48px;border-radius:50%;background:var(--surface);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--ff-display);font-weight:700;color:var(--muted);font-size:0.9rem;position:relative;z-index:1;}
+.milestone.done .milestone-dot{background:var(--green);border-color:var(--green);color:#fff;}
+.milestone.current .milestone-dot{background:var(--accent);border-color:var(--accent);color:#fff;animation:pulse 2s infinite;}
+.milestone.current .milestone-dot::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--accent);animation:pulseRing 2s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+@keyframes pulseRing{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(1.4);}}
+.milestone-body{padding-top:8px;}
+.milestone-date{font-family:var(--ff-accent);font-size:0.9rem;color:var(--accent);margin-bottom:2px;}
+.milestone-title{font-family:var(--ff-display);font-weight:700;font-size:1.1rem;margin-bottom:4px;}
+.milestone-desc{color:var(--muted);font-size:0.92rem;margin:0;}
+.milestone-badge{display:inline-block;margin-left:8px;background:var(--accent);color:#fff;font-size:0.7rem;padding:2px 10px;border-radius:99px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;vertical-align:middle;}
+.milestone-badge.done{background:var(--green);}
+
+/* ============== TESTIMONIALS ============== */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.testimonial{background:var(--surface);border-radius:var(--radius);padding:28px;border:1px solid var(--line-soft);}
+.testimonial-stars{color:var(--accent);margin-bottom:12px;font-size:1rem;}
+.testimonial p{font-style:italic;color:var(--text);font-size:0.98rem;line-height:1.55;margin-bottom:20px;}
+.testimonial-author{font-family:var(--ff-display);font-weight:600;font-size:0.92rem;}
+.testimonial-author span{display:block;color:var(--muted-soft);font-weight:400;font-size:0.85rem;margin-top:2px;}
+
+/* ============== FAQ ============== */
+.faq{background:var(--surface-warm);}
+.faq-list{max-width:780px;margin:0 auto;}
+.faq-item{background:var(--surface);border-radius:var(--radius-sm);margin-bottom:12px;border:1px solid var(--line-soft);overflow:hidden;}
+.faq-q{padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--ff-display);font-weight:600;font-size:1.02rem;}
+.faq-q::after{content:'+';font-size:1.5rem;color:var(--accent);transition:transform 0.2s;flex-shrink:0;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{padding:0 24px;max-height:0;overflow:hidden;transition:all 0.3s ease;color:var(--muted);font-size:0.95rem;line-height:1.6;}
+.faq-item.open .faq-a{max-height:800px;padding:0 24px 20px;}
+
+/* ============== FINAL CTA ============== */
+.final-cta{background:var(--text);color:#fff;text-align:center;padding:96px 24px;}
+.final-cta h2{color:#fff;font-size:clamp(2rem, 4vw, 3rem);margin-bottom:16px;}
+.final-cta p{font-size:1.15rem;opacity:0.8;margin-bottom:32px;max-width:560px;margin-left:auto;margin-right:auto;}
+.final-cta .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
+.final-cta .btn-ghost{border-color:rgba(255,255,255,0.3);color:#fff;}
+.final-cta .btn-ghost:hover{background:rgba(255,255,255,0.1);}
+.final-cta-micro{font-size:0.88rem;opacity:0.6;}
+.final-cta-waitlist{margin-top:20px;font-size:0.92rem;}
+.final-cta-waitlist a{color:var(--accent-soft);text-decoration:underline;cursor:pointer;}
+
+/* ============== FOOTER ============== */
+.footer{background:var(--surface-warm);padding:40px 0;border-top:1px solid var(--line);}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer .logo{font-size:1.2rem;}
+.footer-meta{color:var(--muted);font-size:0.85rem;display:flex;gap:24px;flex-wrap:wrap;}
+
+/* ============== MODALS ============== */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;}
+.modal-backdrop.open{display:flex;animation:fadeIn 0.2s;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal{background:var(--surface);border-radius:var(--radius-lg);padding:40px;max-width:480px;width:100%;position:relative;max-height:90vh;overflow-y:auto;}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--surface-card);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.2rem;color:var(--muted);display:flex;align-items:center;justify-content:center;}
+.modal h3{margin-bottom:12px;font-size:1.5rem;}
+.modal p{color:var(--muted);font-size:0.95rem;margin-bottom:20px;}
+.modal form{display:flex;gap:10px;margin-bottom:12px;}
+.modal input[type=email]{flex:1;padding:12px 16px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--ff-body);font-size:1rem;}
+.modal input[type=email]:focus{outline:none;border-color:var(--accent);}
+
+/* ============== DEPOSIT FLOW ============== */
+.deposit-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0;padding:16px;background:var(--surface-warm);border-radius:var(--radius-sm);}
+.deposit-trust-item{font-size:0.82rem;color:var(--muted);display:flex;align-items:flex-start;gap:6px;}
+.deposit-trust-item svg{flex-shrink:0;color:var(--green);margin-top:2px;}
+.deposit-hold{background:var(--surface-warm);border-radius:var(--radius-sm);padding:16px;margin-top:16px;font-size:0.88rem;color:var(--muted);text-align:center;}
+.deposit-hold a{color:var(--accent-deep);font-weight:600;cursor:pointer;}
+
+/* ============== EXIT INTENT SLIDEUP ============== */
+.slideup{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120%);background:var(--surface);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow-lg);max-width:540px;width:calc(100% - 40px);z-index:90;transition:transform 0.4s ease;display:flex;gap:16px;align-items:center;border:2px solid var(--accent-soft);}
+.slideup.visible{transform:translateX(-50%) translateY(0);}
+.slideup-icon{font-size:2rem;flex-shrink:0;}
+.slideup-body{flex:1;}
+.slideup-body strong{display:block;font-family:var(--ff-display);margin-bottom:4px;font-size:0.98rem;}
+.slideup-body p{font-size:0.85rem;color:var(--muted);margin:0;}
+.slideup-close{background:none;border:none;font-size:1.3rem;color:var(--muted);cursor:pointer;padding:4px;}
+
+/* ============== MOBILE ============== */
+@media (max-width: 900px){
+  .hero-grid{grid-template-columns:1fr;gap:32px;}
+  .hero-visual{max-width:420px;margin:0 auto;}
+  .scenes, .layers, .missions{grid-template-columns:1fr;gap:20px;}
+  .journey{padding:32px 20px;}
+  .journey-features, .advisors{grid-template-columns:1fr;}
+  .pa-row, .pa-row.reverse{grid-template-columns:1fr;gap:28px;direction:ltr;}
+  .parentapp-stack{gap:56px;}
+  .founder-grid{grid-template-columns:1fr;gap:32px;}
+  .founder-photo{max-width:280px;margin:0 auto;}
+  .testimonials-grid{grid-template-columns:1fr;gap:20px;}
+  .pet-showcase{grid-template-columns:repeat(3,1fr);}
+  .compare-row{grid-template-columns:1.1fr 1fr;font-size:0.85rem;padding:12px;}
+  .compare-row .compare-cell:not(.cell-nowa):not(.label){display:none;}
+  .compare-row.compare-mobile-col-visible .compare-cell{display:block;}
+  .trustbar-row{gap:20px;}
+  .scientist-pill img{width:44px;height:44px;}
+  section.section{padding:64px 0;}
+  .founder{padding:64px 0;}
+  .nav-links{display:none;}
+}
+@media (max-width: 600px){
+  h1{font-size:2rem;}
+  h2{font-size:1.7rem;}
+  .hero-title{font-size:2.2rem;}
+  .hero-sub{font-size:1.05rem;}
+  .hero-ctas{flex-direction:column;}
+  .hero-ctas .btn{width:100%;}
+  .compare-tabs{gap:6px;}
+  .compare-tab{padding:8px 12px;font-size:0.82rem;}
+  .final-cta .cta-row{flex-direction:column;align-items:center;}
+  .modal{padding:28px 20px;}
+  .modal form{flex-direction:column;}
+  .announce{font-size:0.8rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ANNOUNCEMENT BAR ===== -->
+<div class="announce">
+  Reserve for <strong>$1</strong> and lock early-bird Kickstarter pricing · Limited to the first 500 units
+</div>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo">NOWA</a>
+    <div class="nav-links">
+      <a href="#how-it-works">How it works</a>
+      <a href="#science">The science</a>
+      <a href="#faq">FAQ</a>
+      <a href="#reserve" class="btn btn-primary" onclick="openDeposit(event)">Reserve · $1</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow">For families with kids 3–10</div>
+      <h1 class="hero-title">Your child's first AI, <em>on your terms.</em></h1>
+      <p class="hero-sub">Nowa is a calm-tech companion built with child-development scientists. It turns daily routines into moments of growth — before your child meets AI from a YouTube short, a friend on the school bus, or a headline you didn't see coming.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary large" onclick="openDeposit(event)">Reserve your Nowa · $1</button>
+        <a href="#how-it-works" class="btn btn-link">See how it works →</a>
+      </div>
+      <div class="hero-microcopy">
+        <span><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.5L7 11 4.5 8.5 5.6 7.4 7 8.8l3.4-3.4L11.5 6.5z"/></svg>Fully refundable</span>
+        <span><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.5L7 11 4.5 8.5 5.6 7.4 7 8.8l3.4-3.4L11.5 6.5z"/></svg>Locks Kickstarter early pricing</span>
+        <span><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.5L7 11 4.5 8.5 5.6 7.4 7 8.8l3.4-3.4L11.5 6.5z"/></svg>500 units only</span>
+      </div>
+    </div>
+    <div class="hero-visual placeholder" id="hero-visual">
+      <!-- When asset arrives: replace div below with <img src="assets/hero-family.jpg" alt="Parent and child with Nowa"> -->
+      <div class="placeholder-label">📷 Hero photo</div>
+      <div class="placeholder-hint">Drop in <strong>assets/hero-family.jpg</strong><br>Parent + kid + Nowa at kitchen table. Warm, natural light.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST BAR ===== -->
+<section class="trustbar">
+  <div class="wrap">
+    <div class="trustbar-label">Built with the scientists who wrote the science</div>
+    <div class="trustbar-row">
+      <div class="scientist-pill">
+        <img src="assets/denham.png" alt="Dr. Susanne Denham">
+        <div>
+          <div class="scientist-pill-name">Dr. Susanne Denham</div>
+          <div class="scientist-pill-title">George Mason University</div>
+        </div>
+      </div>
+      <div class="scientist-pill">
+        <img src="assets/mcclelland.png" alt="Dr. Megan McClelland">
+        <div>
+          <div class="scientist-pill-name">Dr. Megan McClelland</div>
+          <div class="scientist-pill-title">Oregon State University</div>
+        </div>
+      </div>
+      <div class="scientist-pill">
+        <img src="assets/kurtz.png" alt="Dr. Steven Kurtz">
+        <div>
+          <div class="scientist-pill-name">Dr. Steven Kurtz</div>
+          <div class="scientist-pill-title">NYU Selective Mutism</div>
+        </div>
+      </div>
+      <div class="scientist-pill">
+        <img src="assets/mou.png" alt="Dr. David Mou">
+        <div>
+          <div class="scientist-pill-name">Dr. David Mou</div>
+          <div class="scientist-pill-title">Benchmark Health</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEM / PROMISE ===== -->
+<section class="section problem">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">If you've had one of these mornings…</div>
+      <h2>You're not looking for another screen. You're looking for a different answer.</h2>
+    </div>
+    <div class="scenes">
+      <div class="scene">
+        <div class="scene-time">7:12 AM</div>
+        <h3>"Mom, what's ChatGPT?"</h3>
+        <p>A kid on the school bus mentioned it. You Google one-handed while the coffee goes cold. The answer is never simple. You close the tab more uncertain than you opened it.</p>
+      </div>
+      <div class="scene">
+        <div class="scene-time">Every evening</div>
+        <h3>The iPad battle, already lost.</h3>
+        <p>You don't want to fight the same fight with AI. But every "AI for kids" product in your feed looks like the exact thing you've been trying to avoid — another bright, bottomless screen.</p>
+      </div>
+      <div class="scene">
+        <div class="scene-time">9:47 PM</div>
+        <h3>Another headline you can't unsee.</h3>
+        <p>A teenager, somewhere, just had a conversation with a chatbot their mother didn't see. You promised yourself your kid would never be that story. But you don't know what "yes, but carefully" actually looks like.</p>
+      </div>
+    </div>
+    <div class="bridge">
+      <p style="margin:0;font-size:1.1rem;"><strong>Nowa is a different answer.</strong> Calm-tech, not screen-tech. No open internet. No autoplay. No bottomless feed. An intentional first introduction to AI — guided by the scientists who've spent 40 years studying how children grow.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>One device. Three layers. A complete system.</h2>
+      <p>The skills that matter most aren't taught in school. They're built at home — in small, everyday moments. Nowa is designed for exactly that window.</p>
+    </div>
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-num">01</div>
+        <div class="layer-tag">The Pet</div>
+        <h3>Motivation that comes from care</h3>
+        <div class="layer-tagline">Not a chatbot. A pet worth caring for.</div>
+        <p>Your child gets a mystery pet that grows based on how it's looked after. They feed it, play with it, help it through small moments. Its personality is entirely its own.</p>
+        <div class="layer-shift"><strong>The shift:</strong> children follow through on what they care about — not what they're told to do.</div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">02</div>
+        <div class="layer-tag">The Missions</div>
+        <h3>Play that builds something real</h3>
+        <div class="layer-tagline">It never feels like homework.</div>
+        <p>The pet asks for help. What it asks for was designed by child-development experts to build emotional regulation, focus, and real-world habits. Missions are short, warm, and purposeful.</p>
+        <div class="layer-shift"><strong>The goal:</strong> development integrated into play, not layered on top of it.</div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">03</div>
+        <div class="layer-tag">The Parent App</div>
+        <h3>Full control, warm insights</h3>
+        <div class="layer-tagline">You close the loop.</div>
+        <p>You decide what missions your child can access, and when. What you see isn't a score — it's a warm view of routine progress, focus patterns, and emotional moments over time.</p>
+        <div class="layer-shift"><strong>The result:</strong> close to their journey. Celebrate and grow, together.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPARISON INTERACTIVE ===== -->
+<section class="section comparison">
+  <div class="wrap">
+    <div class="compare-head">
+      <div class="eyebrow">How Nowa is different</div>
+      <h2>Not a chatbot. Not a tablet. Not a toy.</h2>
+      <p class="muted" style="max-width:640px;margin:0 auto;">Tap a category to see how Nowa compares with what's already in your home — or in your feed.</p>
+    </div>
+    <div class="compare-tabs">
+      <button class="compare-tab active" data-tab="all">All</button>
+      <button class="compare-tab" data-tab="age">Age</button>
+      <button class="compare-tab" data-tab="ai">AI type</button>
+      <button class="compare-tab" data-tab="screen">Screen behavior</button>
+      <button class="compare-tab" data-tab="control">Parent control</button>
+    </div>
+    <div class="compare-table">
+      <div class="compare-row header">
+        <div class="compare-cell label">&nbsp;</div>
+        <div class="compare-cell cell-nowa">Nowa</div>
+        <div class="compare-cell">Character.AI</div>
+        <div class="compare-cell">iPad apps</div>
+        <div class="compare-cell">Khanmigo</div>
+        <div class="compare-cell">Miko</div>
+      </div>
+      <div class="compare-row" data-row="age">
+        <div class="compare-cell label">Built for ages 3–10</div>
+        <div class="compare-cell cell-nowa"><span class="check">✓</span> Yes, specifically</div>
+        <div class="compare-cell"><span class="cross">✗</span> 13+</div>
+        <div class="compare-cell"><span class="partial">~</span> Varies</div>
+        <div class="compare-cell"><span class="cross">✗</span> K–12</div>
+        <div class="compare-cell"><span class="partial">~</span> 5–10</div>
+      </div>
+      <div class="compare-row" data-row="ai">
+        <div class="compare-cell label">Closed AI system, no open internet</div>
+        <div class="compare-cell cell-nowa"><span class="check">✓</span> Yes</div>
+        <div class="compare-cell"><span class="cross">✗</span> Open chat</div>
+        <div class="compare-cell"><span class="cross">✗</span> Varies</div>
+        <div class="compare-cell"><span class="partial">~</span> Partially</div>
+        <div class="compare-cell"><span class="partial">~</span> Partially</div>
+      </div>
+      <div class="compare-row" data-row="screen">
+        <div class="compare-cell label">Sessions that end (no infinite scroll)</div>
+        <div class="compare-cell cell-nowa"><span class="check">✓</span> 10–15 min sessions</div>
+        <div class="compare-cell"><span class="cross">✗</span> Unlimited</div>
+        <div class="compare-cell"><span class="cross">✗</span> Autoplay / feeds</div>
+        <div class="compare-cell"><span class="partial">~</span> Depends</div>
+        <div class="compare-cell"><span class="partial">~</span> App-dependent</div>
+      </div>
+      <div class="compare-row" data-row="screen">
+        <div class="compare-cell label">Off-screen activity (real world)</div>
+        <div class="compare-cell cell-nowa"><span class="check">✓</span> Designed to put down</div>
+        <div class="compare-cell"><span class="cross">✗</span> Screen-only</div>
+        <div class="compare-cell"><span class="cross">✗</span> Screen-only</div>
+        <div class="compare-cell"><span class="cross">✗</span> Screen-only</div>
+        <div class="compare-cell"><span class="partial">~</span> Some</div>
+      </div>
+      <div class="compare-row" data-row="control">
+        <div class="compare-cell label">Parent dashboard with warm insights</div>
+        <div class="compare-cell cell-nowa"><span class="check">✓</span> Yes, built-in</div>
+        <div class="compare-cell"><span class="cross">✗</span> No</div>
+        <div class="compare-cell"><span class="partial">~</span> Screen Time only</div>
+        <div class="compare-cell"><span class="partial">~</span> Partial</div>
+        <div class="compare-cell"><span class="partial">~</span> Basic</div>
+      </div>
+      <div class="compare-row" data-row="control">
+        <div class="compare-cell label">Co-designed with child-development scientists</div>
+        <div class="compare-cell cell-nowa"><span class="check">✓</span> 4-person advisory board</div>
+        <div class="compare-cell"><span class="cross">✗</span> No</div>
+        <div class="compare-cell"><span class="cross">✗</span> No</div>
+        <div class="compare-cell"><span class="partial">~</span> Curriculum team</div>
+        <div class="compare-cell"><span class="cross">✗</span> No</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MISSION ENGINE + PET JOURNEY ===== -->
+<section class="section" id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What a day with Nowa looks like</div>
+      <h2>Where playful care becomes real growth</h2>
+      <p>Nowa turns daily interaction into meaningful support for routines, emotional growth, and follow-through.</p>
+    </div>
+    <div class="missions">
+      <div class="mission-card">
+        <div class="mission-icon eq">💛</div>
+        <h3>Emotional regulation</h3>
+        <p>Children help their pet notice feelings, calm down, understand social moments, and respond with empathy. <em>Age-appropriate practice for self-awareness.</em></p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-icon ef">🧠</div>
+        <h3>Executive function</h3>
+        <p>Kids practice attention, memory, listening, and staying with a task. <em>Age-banded challenges that build working memory, flexibility, and inhibitory control.</em></p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-icon hr">🌱</div>
+        <h3>Habit & routine</h3>
+        <p>Real moments like brushing teeth, bedtime, homework start, transitions. <em>The goal isn't compliance — it's helping routines feel doable and less draining.</em></p>
+      </div>
+    </div>
+
+    <div class="journey">
+      <div class="journey-head">
+        <div class="eyebrow">Their pet. Their journey.</div>
+        <h3>A companion that grows through care</h3>
+      </div>
+      <div class="journey-features">
+        <div class="journey-feature">
+          <h4>🥚 Blind egg reveal</h4>
+          <p>Each journey begins with an egg. Your child won't know which pet is arriving until it hatches — surprise, anticipation, and an instant emotional hook.</p>
+        </div>
+        <div class="journey-feature">
+          <h4>💭 A friend who remembers</h4>
+          <p>The pet brings up past moments, responds with warmth, and feels present when your child wants to share something big or small. Not scripted. Personal.</p>
+        </div>
+        <div class="journey-feature">
+          <h4>🌼 Grown through care</h4>
+          <p>How the pet grows depends on how your child shows up. With steady care, the bond deepens and the pet evolves in its own way. No two journeys are the same.</p>
+        </div>
+        <div class="journey-feature">
+          <h4>🪐 Different species, different stories</h4>
+          <p>Every pet arrives with its own look, quirks, and backstory from an expanding world. The experience feels fresh from day one.</p>
+        </div>
+      </div>
+      <div class="pet-showcase">
+        <img src="assets/pet-flori.png" alt="Flori pet">
+        <img src="assets/pet-miko.png" alt="Miko pet">
+        <img src="assets/pet-nori.png" alt="Nori pet">
+        <img src="assets/pet-ollie.png" alt="Ollie pet">
+        <img src="assets/pet-puffin.png" alt="Puffin pet">
+        <img src="assets/pet-taro.png" alt="Taro pet">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARENT APP ===== -->
+<section class="section" style="background:var(--surface-warm);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Parent App</div>
+      <h2>Your peace of mind, built in.</h2>
+      <p>Set up what matters, see how it's going, and find ways to go deeper together. All from one simple, warm place.</p>
+    </div>
+    <div class="parentapp-stack">
+
+      <div class="pa-row">
+        <div class="pa-media">
+          <img src="assets/parent-app-safety.png" alt="Safe by design — parent safety controls screen">
+        </div>
+        <div class="pa-copy">
+          <span class="pa-eyebrow">🔒 Safe by design</span>
+          <h3>A closed, family-safe world. No open internet.</h3>
+          <p>Nowa doesn't reach out to the internet the way a phone does. There's no browser, no feed, no social, no ads, no outside content slipping in.</p>
+          <ul>
+            <li>Restricted topic list reviewed by our advisory board</li>
+            <li>COPPA-aligned data handling, end-to-end</li>
+            <li>You set time limits, content boundaries, and daily availability</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pa-row reverse">
+        <div class="pa-media">
+          <img src="assets/parent-app-missions.png" alt="Mission Control — build your child's daily routine">
+        </div>
+        <div class="pa-copy">
+          <span class="pa-eyebrow">🎯 Mission Control</span>
+          <h3>Build your child's daily routine in a few taps.</h3>
+          <p>Pick from age-matched missions — morning starters, transition bridges, bedtime wind-downs. Nowa suggests what fits your kid's age and stage; you decide what's on.</p>
+          <ul>
+            <li>EQ, executive function, and routine missions in one place</li>
+            <li>Every option reviewed by our child-development advisory board</li>
+            <li>Adjust anytime — the pet adapts, never punishes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pa-row">
+        <div class="pa-media">
+          <img src="assets/parent-app-insights.png" alt="Growth insights — narrative observations dashboard">
+        </div>
+        <div class="pa-copy">
+          <span class="pa-eyebrow">🌿 Growth insights</span>
+          <h3>Warm, narrative observations — not a score.</h3>
+          <p>Instead of "your kid got 73%", you see patterns you can actually use. Where follow-through is building, where transitions still feel hard, which feelings your child is starting to name.</p>
+          <ul>
+            <li>Heatmaps of habits, not report cards of behaviour</li>
+            <li>Trends across weeks, not judgments of moments</li>
+            <li>Plain language, written by humans, grounded in research</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pa-row reverse">
+        <div class="pa-media">
+          <img src="assets/parent-app-guidance.png" alt="Expert guidance — science-backed activity ideas">
+        </div>
+        <div class="pa-copy">
+          <span class="pa-eyebrow">✨ Expert guidance</span>
+          <h3>Small things to do together, built on what they're already practising.</h3>
+          <p>Every week, a few tiny activity ideas from our advisory board — bedtime rituals, transition phrases, "Turtle Time" co-regulation — tuned to what your child just worked on with their pet.</p>
+          <ul>
+            <li>2–5 minute activities, not homework</li>
+            <li>Closes the loop: pet missions → family moments</li>
+            <li>From Dr. Denham, Dr. McClelland, Dr. Kurtz, Dr. Mou</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOUNDER LETTER ===== -->
+<section class="founder">
+  <div class="wrap founder-grid">
+    <div class="founder-photo placeholder" id="founder-photo">
+      <!-- Replace with: <img src="assets/founder-dan.jpg" alt="Dan Nguyen"> -->
+      <div class="placeholder-label">📷 Founder photo</div>
+      <div class="placeholder-hint">Drop in <strong>assets/founder-dan.jpg</strong><br>(You already have it — upload via file button)</div>
+    </div>
+    <div class="founder-text">
+      <div class="eyebrow">Why we built Nowa</div>
+      <h2>The thing I want in my own house before my daughter is three.</h2>
+      <p>I've been building with AI for six years. I'm about to become a father. Those two things used to feel separate. They don't anymore.</p>
+      <p>I know what AI can do. I also know what it can cost — especially to a child whose attention is still forming. That's the tension I've been sitting with.</p>
+      <p>Nowa started because three things landed at once. First: for the first time, the researchers who've spent forty years studying how children build the skill to start, focus, and follow through — Denham, McClelland, Kurtz, and Dr. David Mou, who's helped me think about the safety and clinical framework from day one — can actually put that science into a device a six-year-old holds in her hand.</p>
+      <p>Second: our kids are going to grow up alongside AI whether we design for them or not. I'd rather someone designed for them. Closed system. No open internet. No ads. Sessions that end.</p>
+      <p>Third: every parent I know — me, soon — isn't looking for another screen to hand the kid. They're looking for a few minutes back in the morning, and the sense that they're doing right by their child.</p>
+      <div class="founder-pullquote">"Nowa is the thing I want in my own house before my daughter is three. A small companion that helps children show up for something they love — and in that, builds the skill. A force for good in a world that keeps handing kids screens."</div>
+      <p>That's the whole bet.</p>
+      <div class="founder-sig">— Dan Nguyen<span>Founder, Nowa</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ADVISORY BOARD ===== -->
+<section class="section" id="science">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Our advisory board</div>
+      <h2>Built with the scientists who wrote the science.</h2>
+      <p>Every part of Nowa that helps your child focus, calm down, or follow through was reviewed and shaped by researchers who have spent decades studying exactly that.</p>
+    </div>
+    <div class="advisors">
+      <!-- Denham -->
+      <div class="advisor">
+        <div class="advisor-head">
+          <img src="assets/denham.png" alt="Dr. Susanne Denham" class="advisor-photo">
+          <div>
+            <div class="advisor-name">Dr. Susanne Denham</div>
+            <div class="advisor-role">Professor Emerita<br>George Mason University</div>
+          </div>
+        </div>
+        <div class="advisor-quote">"Children primarily build emotional competence through consistent, safe relationships where naming and navigating feelings happen naturally, every day. That kind of relational practice is what the research consistently points to as most effective in early childhood."</div>
+        <div class="advisor-bio">
+          <ul>
+            <li><strong>40+ years</strong> of research on how children process and manage emotions</li>
+            <li>Creator of <strong>CAPSEL</strong> and the <strong>AKT</strong> (global gold-standard tools for assessing emotional competence)</li>
+            <li>Lead researcher on how adults shape children's emotional resilience</li>
+          </ul>
+        </div>
+        <div class="advisor-links">
+          <a href="https://scholar.google.com/citations?user=Tf16EoEAAAAJ&hl=en" target="_blank" class="advisor-link">Google Scholar</a>
+          <a href="https://www.researchgate.net/profile/Susanne-Denham" target="_blank" class="advisor-link">ResearchGate</a>
+          <a href="https://www.linkedin.com/in/susanne-denham-10043624/" target="_blank" class="advisor-link">LinkedIn</a>
+          <a href="https://denhamlab.gmu.edu/susanne.html" target="_blank" class="advisor-link">Denham Lab</a>
+        </div>
+      </div>
+
+      <!-- McClelland -->
+      <div class="advisor">
+        <div class="advisor-head">
+          <img src="assets/mcclelland.png" alt="Dr. Megan McClelland" class="advisor-photo">
+          <div>
+            <div class="advisor-name">Dr. Megan McClelland</div>
+            <div class="advisor-role">Professor of Healthy Children & Families<br>Oregon State University</div>
+          </div>
+        </div>
+        <div class="advisor-quote">"Children develop executive function and self-regulation when they are interested and engaged. When children care about something, they are more likely to practice skills that help them be self-regulated and successful in school and life."</div>
+        <div class="advisor-bio">
+          <ul>
+            <li>Expert on <strong>early childhood self-regulation and executive function</strong></li>
+            <li>Co-creator of the <strong>HTKS task</strong> — now used in 31 countries</li>
+            <li>Author of <strong>116+ peer-reviewed publications</strong>, cited over 23,000 times</li>
+          </ul>
+        </div>
+        <div class="advisor-links">
+          <a href="https://scholar.google.com/citations?user=wewteiAAAAAJ&hl=en" target="_blank" class="advisor-link">Google Scholar</a>
+          <a href="https://www.researchgate.net/profile/Megan-Mcclelland" target="_blank" class="advisor-link">ResearchGate</a>
+          <a href="https://www.linkedin.com/in/megan-mcclelland-a9945021/" target="_blank" class="advisor-link">LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- Kurtz -->
+      <div class="advisor">
+        <div class="advisor-head">
+          <img src="assets/kurtz.png" alt="Dr. Steven Kurtz" class="advisor-photo">
+          <div>
+            <div class="advisor-name">Dr. Steven Kurtz</div>
+            <div class="advisor-role">Co-Founder of the NYU SM Program<br>President, Kurtz Psychology Consulting</div>
+          </div>
+        </div>
+        <div class="advisor-quote">"The science of parent training consistently shows that children develop responsibility through guided practice within a supportive relationship. When parents are actively involved — coaching, reinforcing, and sharing in the process — children build the internal skills needed to manage themselves over time."</div>
+        <div class="advisor-bio">
+          <ul>
+            <li>ABPP board-certified child psychologist — behavior, anxiety, ADHD, parent training</li>
+            <li>One of only <strong>21 certified global trainers</strong> in Parent-Child Interaction Therapy</li>
+            <li>Founder of the Child Mind Institute program; developer of <strong>PCIT-SM</strong></li>
+          </ul>
+        </div>
+        <div class="advisor-links">
+          <a href="https://www.linkedin.com/in/steven-kurtz-38740185/" target="_blank" class="advisor-link">LinkedIn</a>
+          <a href="https://www.kurtzpsychology.com/member/steven-kurtz-phd-abpp/" target="_blank" class="advisor-link">Kurtz Psychology</a>
+        </div>
+      </div>
+
+      <!-- Mou -->
+      <div class="advisor">
+        <div class="advisor-head">
+          <img src="assets/mou.png" alt="Dr. David Mou" class="advisor-photo">
+          <div>
+            <div class="advisor-name">Dr. David Mou</div>
+            <div class="advisor-role">CEO, Benchmark Health Group<br>Harvard-trained Physician</div>
+          </div>
+        </div>
+        <div class="advisor-quote" style="background:var(--surface-warm);border-left-color:var(--muted-soft);color:var(--muted);">📝 Quote pending — waiting on Dr. Mou's approval. Drop into <code>[quote block above]</code> when received.</div>
+        <div class="advisor-bio">
+          <ul>
+            <li><strong>Harvard-trained physician</strong> — MD and MBA, Harvard Medical School and HBS</li>
+            <li>CEO of <strong>Benchmark Health</strong>, matching patients to mental health resources</li>
+            <li>Named <strong>"Top 10 Under 35 for Healthcare"</strong> by LinkedIn</li>
+          </ul>
+        </div>
+        <div class="advisor-links">
+          <a href="https://www.linkedin.com/in/david-mou-md-mba-21286625/" target="_blank" class="advisor-link">LinkedIn</a>
+          <a href="https://pdsoros.org/fellows/david-mou/" target="_blank" class="advisor-link">Soros Fellow</a>
+          <a href="https://www.benchmarkhealth.com/" target="_blank" class="advisor-link">Benchmark Health</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <button class="btn btn-primary large" onclick="openDeposit(event)">Reserve your Nowa · $1</button>
+      <div style="margin-top:12px;font-size:0.88rem;color:var(--muted);">Refundable anytime before Kickstarter launch</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="section timeline">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Where Nowa is in production</div>
+      <h2>We're building in the open.</h2>
+      <p>Nothing shipped yet — and we won't pretend otherwise. Here's exactly where we are.</p>
+    </div>
+    <div class="timeline-rail">
+      <div class="milestone done">
+        <div class="milestone-dot">✓</div>
+        <div class="milestone-body">
+          <div class="milestone-date">Oct 2025</div>
+          <div class="milestone-title">Product concept &amp; definition locked <span class="milestone-badge done">Done</span></div>
+          <p class="milestone-desc">Consumer insight, competitive audit, and core feature set confirmed with advisory board.</p>
+        </div>
+      </div>
+      <div class="milestone done">
+        <div class="milestone-dot">✓</div>
+        <div class="milestone-body">
+          <div class="milestone-date">Apr 2026</div>
+          <div class="milestone-title">Industrial design + CMF finalized <span class="milestone-badge done">Done</span></div>
+          <p class="milestone-desc">3D appearance, materials, color finish locked. Key components (speaker, screen, battery, scroll wheel) selected.</p>
+        </div>
+      </div>
+      <div class="milestone current">
+        <div class="milestone-dot">→</div>
+        <div class="milestone-body">
+          <div class="milestone-date">Apr–May 2026</div>
+          <div class="milestone-title">Functional prototype + PCBA testing <span class="milestone-badge">We are here</span></div>
+          <p class="milestone-desc">3 functional prototypes being built and tested. Structure review and sign-off underway.</p>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone-dot">4</div>
+        <div class="milestone-body">
+          <div class="milestone-date">Jun–Jul 2026</div>
+          <div class="milestone-title">First production run (EVT + DVT trials)</div>
+          <p class="milestone-desc">50-unit EVT trial, then 200-unit DVT trial. Reliability testing. First units ready for KOL review.</p>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone-dot">5</div>
+        <div class="milestone-body">
+          <div class="milestone-date">Jul–Aug 2026</div>
+          <div class="milestone-title">Mass production (PVT) + North America certification</div>
+          <p class="milestone-desc">2,000-unit PVT production. COPPA &amp; ASTM F963 safety certification for US market.</p>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone-dot">6</div>
+        <div class="milestone-body">
+          <div class="milestone-date">Sep 2026</div>
+          <div class="milestone-title">First units shipping to backers</div>
+          <p class="milestone-desc">Express shipping to North America. Your $1 reservation becomes your first Nowa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">From the R&amp;D phase</div>
+      <h2>What early families told us.</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"My son used to fight me for 20 minutes every morning about his shoes. Now, he's racing to get them on because he wants to tell his Nowa pet he's ready for the 'School Mission.' It's a game-changer."</p>
+        <div class="testimonial-author">Mark<span>Dad of a 6-year-old</span></div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"The dashboard actually showed me that my daughter was feeling anxious about her math homework before she even told me. It gave us a bridge to talk."</p>
+        <div class="testimonial-author">Kate<span>Mom of an 8-year-old</span></div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"He was proud of the pet's growth in a way that felt surprisingly personal. It wasn't just about unlocking something — he really felt like his care mattered."</p>
+        <div class="testimonial-author">Elena<span>Mom of a 7-year-old</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Common questions</div>
+      <h2>What parents ask first.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Is the AI in Nowa safe for young children?</div><div class="faq-a">Yes. Nowa uses a safe, walled AI to hold real conversations with your child. It has no access to the open internet, does not collect or share data beyond what's needed to personalise the experience, and every response is age-calibrated for children 3–10. The AI is co-designed with our child-development researchers to support growth, not maximise engagement.</div></div>
+      <div class="faq-item"><div class="faq-q">Is Nowa a replacement for parenting?</div><div class="faq-a">No. Nowa is designed to support parenting, not replace it. It helps with daily encouragement and routine momentum, while keeping the parent-child relationship at the center.</div></div>
+      <div class="faq-item"><div class="faq-q">How much screen time does Nowa involve?</div><div class="faq-a">Nowa is designed to be put down, not picked up again and again. Sessions are short and purposeful — typically around 10–15 minutes a day — and the goal is always to send your child back into the real world. No infinite scroll, autoplay, or engagement mechanics.</div></div>
+      <div class="faq-item"><div class="faq-q">Is my child's experience safe?</div><div class="faq-a">Nowa uses a walled AI system with no open internet access. Your child's conversations stay private, the content is age-scaffolded for ages 3–10, and the system is built to meet COPPA and ASTM F963 safety standards. Parents stay in full control through topic boundaries, bedtime modes, and usage limits.</div></div>
+      <div class="faq-item"><div class="faq-q">What age is Nowa designed for?</div><div class="faq-a">Nowa is designed for kids ages 3–10. That's the stage when routines, independence, and emotional habits are developing quickly, so the experience is built to feel age-appropriate and easy to grow with.</div></div>
+      <div class="faq-item"><div class="faq-q">How does Nowa help build habits without nagging?</div><div class="faq-a">Instead of parents repeating instructions, Nowa turns daily routines into a pet-raising experience. Kids complete missions (like brushing teeth or tidying up) to help their pet grow and evolve. The pet celebrates their wins and encourages them when they struggle — play, not punishment.</div></div>
+      <div class="faq-item"><div class="faq-q">How does the Parent App work?</div><div class="faq-a">The Parent App helps you set routines, understand your child's progress, and get warm, narrative insights without adding more mental load. Full parent insights, advanced missions, and expert guidance are available through the Nowa+ subscription. Basic setup and routine tracking are included with the device.</div></div>
+      <div class="faq-item"><div class="faq-q">Can multiple children use one Nowa device?</div><div class="faq-a">Each Nowa device is designed for one child profile so the experience stays personal to that child and their pet. Parents can still manage multiple child experiences through the Parent App.</div></div>
+      <div class="faq-item"><div class="faq-q">What happens if my child misses a day?</div><div class="faq-a">Real life happens. Missing a day doesn't erase progress or create punishment. Nowa gently encourages children back into the routine. And your child's pet will never die — if left unattended for long, it may be sad, sick, or gently return to its home world, but it always comes back.</div></div>
+      <div class="faq-item"><div class="faq-q">When will Nowa be available?</div><div class="faq-a">We're launching on Kickstarter in mid-2026. Reserve for $1 today to lock early-bird pricing and be among the first 500 families to receive a unit.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta" id="reserve">
+  <h2>Reserve your Nowa today — $1.</h2>
+  <p>Fully refundable. Locks Kickstarter early-bird pricing. Limited to the first 500 units.</p>
+  <div class="cta-row">
+    <button class="btn btn-primary large" onclick="openDeposit(event)">Reserve · $1 deposit</button>
+    <button class="btn btn-ghost large" onclick="openEmail('final')">Just want updates →</button>
+  </div>
+  <div class="final-cta-micro">Your card is charged only $1 now, refundable anytime.</div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a href="#" class="logo">NOWA</a>
+    <div class="footer-meta">
+      <span>© 2026 Nowa</span>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="mailto:hello@nowatoy.com">hello@nowatoy.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== DEPOSIT MODAL ===== -->
+<div class="modal-backdrop" id="deposit-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('deposit-modal')">×</button>
+    <div class="eyebrow">Reserve your Nowa</div>
+    <h3>One-dollar deposit, full refund anytime.</h3>
+    <p>Pay $1 now to lock Kickstarter early-bird pricing. Refundable anytime before launch — no questions.</p>
+    <form onsubmit="return handleDeposit(event)" id="deposit-form">
+      <input type="email" placeholder="you@email.com" required id="deposit-email">
+      <button type="submit" class="btn btn-primary">Continue to $1</button>
+    </form>
+    <div class="deposit-trust">
+      <div class="deposit-trust-item"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.5L7 11 4.5 8.5 5.6 7.4 7 8.8l3.4-3.4L11.5 6.5z"/></svg>Refundable anytime</div>
+      <div class="deposit-trust-item"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.5L7 11 4.5 8.5 5.6 7.4 7 8.8l3.4-3.4L11.5 6.5z"/></svg>Stripe secure</div>
+      <div class="deposit-trust-item"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.5L7 11 4.5 8.5 5.6 7.4 7 8.8l3.4-3.4L11.5 6.5z"/></svg>500 units limit</div>
+      <div class="deposit-trust-item"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.5 5.5L7 11 4.5 8.5 5.6 7.4 7 8.8l3.4-3.4L11.5 6.5z"/></svg>No shipping yet</div>
+    </div>
+    <div class="deposit-hold">
+      Not ready to commit? <a onclick="showHold()">Hold my spot for 3 days →</a>
+    </div>
+    <div id="hold-form" style="display:none;margin-top:12px;">
+      <form onsubmit="return handleHold(event)">
+        <input type="email" placeholder="you@email.com" required id="hold-email">
+        <button type="submit" class="btn btn-ghost">Hold for 72h</button>
+      </form>
+      <p style="font-size:0.8rem;margin:8px 0 0;color:var(--muted);">We'll send a short, useful email each day and one gentle reminder before your hold expires.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EMAIL / EXIT-INTENT MODAL ===== -->
+<div class="modal-backdrop" id="email-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('email-modal')">×</button>
+    <div class="eyebrow">Free parent guide</div>
+    <h3>Not ready to reserve? Here's something useful.</h3>
+    <p>Get our free one-pager: <strong>Introducing AI to Young Children</strong> — written with our advisory board. No spam. Unsubscribe anytime.</p>
+    <form onsubmit="return handleEmail(event)">
+      <input type="email" placeholder="you@email.com" required id="email-input">
+      <button type="submit" class="btn btn-primary">Send the guide</button>
+    </form>
+    <p style="font-size:0.8rem;color:var(--muted);margin:8px 0 0;">You'll also get launch updates. Unsubscribe with one click.</p>
+  </div>
+</div>
+
+<!-- ===== SLIDE-UP BANNER (scroll 70% fallback) ===== -->
+<div class="slideup" id="slideup">
+  <div class="slideup-icon">📘</div>
+  <div class="slideup-body">
+    <strong>Free: Parent's Guide to Introducing AI</strong>
+    <p>Written with our advisory board. Get it before you decide.</p>
+  </div>
+  <button class="btn btn-primary" style="padding:10px 18px;font-size:0.9rem;" onclick="openEmail('slideup')">Send it</button>
+  <button class="slideup-close" onclick="closeSlideup()">×</button>
+</div>
+
+<script>
+/* ===== FAQ ACCORDION ===== */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click', ()=> item.classList.toggle('open'));
+});
+
+/* ===== COMPARISON TABS ===== */
+document.querySelectorAll('.compare-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.compare-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const filter = tab.dataset.tab;
+    document.querySelectorAll('.compare-row[data-row]').forEach(row=>{
+      if(filter==='all' || row.dataset.row===filter){
+        row.style.display='grid';
+      } else {
+        row.style.display='none';
+      }
+    });
+  });
+});
+
+/* ===== MODAL HANDLERS ===== */
+function openDeposit(e){ if(e) e.preventDefault(); document.getElementById('deposit-modal').classList.add('open'); }
+function openEmail(source){ document.getElementById('email-modal').classList.add('open'); closeSlideup(); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-backdrop').forEach(b=>{
+  b.addEventListener('click', e=>{ if(e.target===b) b.classList.remove('open'); });
+});
+
+/* ===== DEPOSIT / HOLD / EMAIL FORMS ===== */
+function handleDeposit(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = '✓ Redirecting to secure checkout…';
+  btn.style.background = 'var(--green)';
+  // TODO: integrate Stripe Payment Element here
+  setTimeout(()=>alert('Stripe checkout placeholder — integrate backend here.'), 600);
+  return false;
+}
+function showHold(){ document.getElementById('hold-form').style.display='block'; }
+function handleHold(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = "✓ Held for 72h — check your email";
+  btn.style.background = 'var(--green)';
+  btn.style.color = '#fff';
+  btn.style.borderColor = 'var(--green)';
+  return false;
+}
+function handleEmail(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = "✓ On the way! Check your inbox.";
+  btn.style.background = 'var(--green)';
+  return false;
+}
+
+/* ===== EXIT INTENT + SCROLL 70% SLIDE-UP ===== */
+let slideupShown = false;
+function showSlideup(){
+  if(slideupShown) return;
+  slideupShown = true;
+  document.getElementById('slideup').classList.add('visible');
+}
+function closeSlideup(){ document.getElementById('slideup').classList.remove('visible'); }
+
+// Scroll trigger at 70%
+window.addEventListener('scroll', ()=>{
+  const scrolled = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+  if(scrolled > 0.7) showSlideup();
+});
+// Exit intent (desktop)
+document.addEventListener('mouseleave', e=>{
+  if(e.clientY < 10 && !slideupShown) {
+    document.getElementById('email-modal').classList.add('open');
+    slideupShown = true;
+  }
+});
+</script>
+</body>
+</html>
